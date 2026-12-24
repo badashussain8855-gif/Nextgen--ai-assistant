@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #0b0b12;
+  --surface: #f7f7fa;
+  --muted: #efeff5;
+  --muted-foreground: #62627a;
+  --border: #e3e3ec;
+  --accent: #7c3aed;
+  --accent-foreground: #ffffff;
+  --ring: #7c3aed;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0a0a0f;
+  --foreground: #f3f3f8;
+  --surface: #111118;
+  --muted: #1a1a24;
+  --muted-foreground: #9a9ab0;
+  --border: #272734;
+  --accent: #a78bfa;
+  --accent-foreground: #0a0a0f;
+  --ring: #a78bfa;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #7c3aed, #3b82f6);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+.animate-fade-in { animation: fade-in 0.2s ease-out both; }
+.animate-slide-in { animation: slide-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-fade-up { animation: fade-up 0.25s ease-out both; }
+
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+.dot {
+  animation: dot 1.2s ease-in-out infinite;
+}
+
+.prose-zeno > * + * { margin-top: 0.75rem; }
+.prose-zeno ul { list-style: disc; padding-left: 1.25rem; }
+.prose-zeno ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-zeno h1 { font-size: 1.25rem; font-weight: 600; margin-top: 1.25rem; }
+.prose-zeno h2 { font-size: 1.125rem; font-weight: 600; margin-top: 1.25rem; }
+.prose-zeno h3 { font-size: 1rem; font-weight: 600; margin-top: 1rem; }
+.prose-zeno blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.75rem;
+  color: var(--muted-foreground);
+}
+.prose-zeno :not(pre) > code {
+  background: var(--muted);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.85em;
+}
+.prose-zeno table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.prose-zeno th,
+.prose-zeno td { border: 1px solid var(--border); padding: 0.375rem 0.625rem; text-align: left; }
+
+/* Shiki dual-theme output: light colors by default, dark colors under .dark */
+.shiki { background: transparent !important; }
+.shiki span { color: var(--shiki-light); }
+.dark .shiki span { color: var(--shiki-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
